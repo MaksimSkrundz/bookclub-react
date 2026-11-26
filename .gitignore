@@ -1,0 +1,30 @@
+# Зависимости: тяжёлые, восстанавливаются командой "npm install"
+node_modules/
+
+# Результат сборки: создаётся командой "npm run build"
+dist/
+dist-ssr/
+
+# Секреты и локальные настройки: ключи и пароли нельзя публиковать
+.env
+.env.*
+!.env.example
+*.local
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+
+# Файлы редакторов: у каждого разработчика свои
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Мусор операционных систем
+.DS_Store
+Thumbs.db
+
+# Служебные файлы TypeScript и тестов
+*.tsbuildinfo
+coverage/
