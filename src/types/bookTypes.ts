@@ -27,3 +27,14 @@ export interface ReviewDto {
   text: string
   rating: number
 }
+
+// Варианты сортировки каталога
+export type SortKey = 'title' | 'author' | 'year-desc' | 'year-asc'
+
+// Параметры фильтра каталога. 'all' означает «без ограничения»
+export interface BookFilter {
+  query: string
+  genre: string
+  status: BookStatus | 'all'
+  sort: SortKey
+}

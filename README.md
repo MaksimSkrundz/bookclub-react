@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# Закладка — книжный клуб (React + TypeScript + Tailwind + SASS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Лабораторная работа: React-компоненты. Сайт книжного клуба и мини-библиотеки.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev      # режим разработки: http://localhost:5173
+    npm run build    # проверка типов и сборка
+    npm run lint     # линтер
 
-## React Compiler
+## Страницы (маршрутизация по hash, без сторонних библиотек)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Адрес            | Страница                          |
+|------------------|-----------------------------------|
+| `#/`             | Главная (HomePage)                |
+| `#/catalog`      | Каталог с фильтрами (CatalogPage) |
+| `#/book/<id>`    | Страница книги (BookPage)         |
+| `#/about`        | О клубе (AboutPage)               |
+| `#/join`         | Вступить (JoinPage)               |
 
-## Expanding the Oxlint configuration
+## Структура src/
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+    components/  компоненты, каждый в своей папке (Header, Footer, Menu, Card, Button ...)
+    pages/       страницы, собранные из компонентов
+    context/     контексты: тема (ThemeProvider) и брони (BookingProvider)
+    hooks/       свои хуки: useRoute, useTheme, useBookings, useLocalStorage, useDocumentTitle
+    services/    BookService (каталог) и storageService (localStorage)
+    models/      классы ООП: LibraryItem, Book, Review
+    data/        данные: книги, меню, цитаты, тексты страниц
+    types/       типы и интерфейсы TypeScript
+    utils/       вспомогательные функции и общие классы Tailwind
+    styles/      tailwind.css (подключение Tailwind и тема)
