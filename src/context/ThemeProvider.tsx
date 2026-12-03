@@ -10,7 +10,7 @@ function getSystemTheme(): Theme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useLocalStorage<Theme>('bookclub:theme', getSystemTheme())
+  const [theme, setTheme] = useLocalStorage<Theme>('theme', getSystemTheme())
 
   // Класс dark на <html> включает тёмные стили Tailwind (dark:...)
   useEffect(() => {

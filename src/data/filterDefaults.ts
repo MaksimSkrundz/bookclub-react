@@ -4,6 +4,10 @@ import type { BookFilter } from '../types/bookTypes'
 export const DEFAULT_FILTER: BookFilter = {
   query: '',
   genre: 'all',
+  author: 'all',
+  country: 'all',
+  yearFrom: '',
+  yearTo: '',
   status: 'all',
   sort: 'title',
 }

@@ -8,6 +8,8 @@ import { BookPage } from './pages/BookPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { HomePage } from './pages/HomePage'
 import { JoinPage } from './pages/JoinPage'
+import { LoginPage } from './pages/LoginPage'
+import { SchedulePage } from './pages/SchedulePage'
 import type { Route } from './types/appTypes'
 import './App.scss'
 
@@ -20,6 +22,10 @@ function renderPage(route: Route) {
       return <AboutPage />
     case 'join':
       return <JoinPage />
+    case 'schedule':
+      return <SchedulePage />
+    case 'login':
+      return <LoginPage />
     case 'book':
       return <BookPage bookId={route.param} />
     default:

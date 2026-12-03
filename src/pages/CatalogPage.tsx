@@ -12,18 +12,40 @@ import { Section } from '../components/Section'
 import { Text } from '../components/Text'
 import { Title } from '../components/Title'
 import { DEFAULT_FILTER } from '../data/filterDefaults'
+import { useBookings } from '../hooks/useBookings'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { bookService } from '../services/BookService'
-import type { BookFilter } from '../types/bookTypes'
+import type { BookFilter, BookStatus } from '../types/bookTypes'
+import { getStatusGroup } from '../utils/bookStatus'
 
 // Каталог: фильтры, сетка книг, боковая колонка с бронями и легендой
 export function CatalogPage() {
   useDocumentTitle('Каталог')
+  const { bookings } = useBookings()
   const [filter, setFilter] = useState<BookFilter>(DEFAULT_FILTER)
 
-  // Список пересчитывается только при изменении фильтра
-  const books = useMemo(() => bookService.filter(filter), [filter])
+  const allBooks = useMemo(() => bookService.getAll(), [])
+  // Список пересчитывается при изменении фильтра или броней
+  const books = useMemo(() => bookService.filter(filter, bookings), [filter, bookings])
   const genres = useMemo(() => bookService.getGenres(), [])
+  const authors = useMemo(() => bookService.getAuthors(), [])
+  const countries = useMemo(() => bookService.getCountries(), [])
+  const yearBounds = useMemo(() => bookService.getYearBounds(), [])
+
+  // Количество книг по каждой группе статуса — для подписей на фильтрах
+  const counts = useMemo(() => {
+    const result: Record<BookStatus | 'all', number> = {
+      all: allBooks.length,
+      available: 0,
+      reserved: 0,
+      onhands: 0,
+    }
+    allBooks.forEach((book) => {
+      result[getStatusGroup(book, bookings)] += 1
+    })
+    return result
+  }, [allBooks, bookings])
+
   const reset = () => setFilter(DEFAULT_FILTER)
 
   return (
@@ -51,11 +73,22 @@ export function CatalogPage() {
           </Text>
         </header>
 
-        <FilterForm filter={filter} genres={genres} resultCount={books.length} onChange={setFilter} onReset={reset} />
+        <FilterForm
+          filter={filter}
+          genres={genres}
+          authors={authors}
+          countries={countries}
+          yearBounds={yearBounds}
+          counts={counts}
+          resultCount={books.length}
+          totalCount={allBooks.length}
+          onChange={setFilter}
+          onReset={reset}
+        />
 
         <Section>
           {books.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {books.map((book) => (
                 <BookCard key={book.id} book={book} />
               ))}

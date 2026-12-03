@@ -3,7 +3,7 @@ import { Icon, type IconName } from '../Icon'
 import { cx } from '../../utils/helperFunctions'
 
 export type ButtonVariant = 'primary' | 'outline' | 'ghost'
-export type ButtonSize = 'md' | 'sm'
+export type ButtonSize = 'md' | 'sm' | 'icon'
 
 interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
   variant?: ButtonVariant
@@ -27,6 +27,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 const SIZES: Record<ButtonSize, string> = {
   md: 'px-6 py-3',
   sm: 'px-4 py-2 text-sm',
+  icon: 'size-11 p-0',
 }
 
 export function Button({
@@ -40,7 +41,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button type={type} className={cx(BASE, VARIANTS[variant], SIZES[size], className)} {...rest}>
-      {icon && <Icon name={icon} size={18} />}
+      {icon && <Icon name={icon} size={size === 'icon' ? 24 : 18} />}
       {children}
     </button>
   )

@@ -26,7 +26,11 @@ export function formatPages(pages: number): string {
   return `${pages} ${pluralize(pages, ['страница', 'страницы', 'страниц'])}`
 }
 
-// «2026-11-05» -> «5 ноября»
+// «2026-11-05» -> «четверг, 5 ноября»
 export function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('ru-RU', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  })
 }

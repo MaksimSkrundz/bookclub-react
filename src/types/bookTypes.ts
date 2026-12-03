@@ -29,12 +29,17 @@ export interface ReviewDto {
 }
 
 // Варианты сортировки каталога
-export type SortKey = 'title' | 'author' | 'year-desc' | 'year-asc'
+export type SortKey = 'title' | 'title-desc' | 'author' | 'year-desc' | 'year-asc'
 
-// Параметры фильтра каталога. 'all' означает «без ограничения»
+// Параметры фильтра каталога. 'all' означает «без ограничения».
+// Годы храним строками: так их удобно держать в <input type="number">.
 export interface BookFilter {
   query: string
   genre: string
+  author: string
+  country: string
+  yearFrom: string
+  yearTo: string
   status: BookStatus | 'all'
   sort: SortKey
 }

@@ -5,7 +5,8 @@ import { QUOTES } from '../../data/quotes'
 
 // Цитата из книги со сменой по кнопке. Оформлена как <aside>: это дополнение к странице
 export function QuoteBlock() {
-  const [index, setIndex] = useState(0)
+  // При открытии страницы показываем случайную цитату
+  const [index, setIndex] = useState(() => Math.floor(Math.random() * QUOTES.length))
   const quote = QUOTES[index]
 
   // Берём следующую цитату по кругу

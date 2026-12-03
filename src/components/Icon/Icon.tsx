@@ -1,4 +1,17 @@
-export type IconName = 'sun' | 'moon' | 'book' | 'user' | 'search' | 'close' | 'check'
+export type IconName =
+  | 'sun'
+  | 'moon'
+  | 'book'
+  | 'user'
+  | 'search'
+  | 'close'
+  | 'check'
+  | 'menu'
+  | 'login'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'play'
+  | 'pause'
 
 // Контуры иконок (сетка 24x24). Record гарантирует, что путь есть для каждого имени
 const PATHS: Record<IconName, string> = {
@@ -9,6 +22,14 @@ const PATHS: Record<IconName, string> = {
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12l5 5L20 7',
+  menu: 'M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5',
+  login:
+    'M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15',
+  'chevron-left': 'M15.75 19.5 8.25 12l7.5-7.5',
+  'chevron-right': 'm8.25 4.5 7.5 7.5-7.5 7.5',
+  play:
+    'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z',
+  pause: 'M15.75 5.25v13.5m-7.5-13.5v13.5',
 }
 
 interface IconProps {

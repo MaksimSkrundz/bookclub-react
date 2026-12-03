@@ -9,13 +9,19 @@ const STYLES: Record<DisplayStatus, { badge: string; dot: string }> = {
   mine: { badge: 'bg-blue-100 text-blue-800 dark:bg-blue-300/15 dark:text-blue-300', dot: 'bg-blue-500' },
 }
 
+interface BadgeProps {
+  status: DisplayStatus
+  note?: string // дополнительная пометка, например «вы в очереди»
+}
+
 // Бейдж со статусом книги
-export function Badge({ status }: { status: DisplayStatus }) {
+export function Badge({ status, note }: BadgeProps) {
   const style = STYLES[status]
   return (
     <span className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${style.badge}`}>
       <span className={`size-2 rounded-full ${style.dot}`} aria-hidden="true" />
       {formatDisplayStatus(status)}
+      {note && ` · ${note}`}
     </span>
   )
 }
