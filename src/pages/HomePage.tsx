@@ -32,7 +32,7 @@ export function HomePage() {
       <div className={cx(CONTAINER, 'pt-6')}>
         {/* Приветственный блок */}
         <section aria-labelledby="hero-title" className={`rounded-3xl p-6 shadow-lg sm:p-10 lg:p-16 ${GRADIENT}`}>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-200">Книжный клуб · Ожешко, 22</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-200">Книжный клуб · Ожешко, 23</p>
           <Title level={1} id="hero-title" className="lg:text-6xl">Книжный клуб «Закладка»</Title>
           <p className="mt-4 max-w-2xl text-base text-teal-50/90 sm:text-lg">
             Небольшая библиотека и встречи раз в две недели. Приходите с книгой или за книгой: выберите издание
