@@ -13,7 +13,7 @@ interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
 
 const BASE =
   'inline-flex items-center justify-center gap-2 rounded-full border-2 font-semibold transition duration-150 ' +
-  'active:translate-y-px active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 ' +
+  'cursor:pointer active:translate-y-px active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100'
 
 const VARIANTS: Record<ButtonVariant, string> = {
