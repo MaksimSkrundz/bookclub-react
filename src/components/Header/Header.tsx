@@ -93,7 +93,7 @@ export function Header({ current }: { current: RouteName }) {
                 onClick={toggleTheme}
                 aria-label="Переключить тему"
                 aria-pressed={isDark}
-                className="hidden self-center lg:inline-flex"
+                className="hidden cursor-pointer self-center lg:inline-flex"
               />
             </Tooltip>
           </div>
