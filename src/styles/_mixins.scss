@@ -1,0 +1,22 @@
+@use 'sass:map';
+
+// Те же точки, что в Tailwind (sm, md, lg)
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+);
+
+// @include respond(md) { ... } — стили для экранов от 768px
+@mixin respond($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// @include dark { ... } — стили для тёмной темы (класс dark на <html>)
+@mixin dark {
+  .dark & {
+    @content;
+  }
+}

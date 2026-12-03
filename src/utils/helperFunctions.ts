@@ -7,3 +7,18 @@ export function pluralize(count: number, forms: [string, string, string]): strin
   if (last >= 2 && last <= 4) return forms[1]
   return forms[2]
 }
+
+// Склеивает классы CSS, пропуская пустые значения: cx('a', false, 'b') -> 'a b'
+export function cx(...parts: Array<string | false | null | undefined>): string {
+  return parts.filter(Boolean).join(' ')
+}
+
+// Инициалы для аватара: «Анна Соколова» -> «АС»
+export function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join('')
+}
