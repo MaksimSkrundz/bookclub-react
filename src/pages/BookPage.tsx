@@ -14,7 +14,7 @@ import { Title } from '../components/Title'
 import { useBookings } from '../hooks/useBookings'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { bookService } from '../services/BookService'
-import { getDisplayStatus } from '../utils/bookStatus'
+import { getDisplayStatus, isInQueue } from '../utils/bookStatus'
 import { formatPages } from '../utils/formatters'
 
 // Страница одной книги. id берётся из адреса: #/book/master
@@ -37,6 +37,7 @@ export function BookPage({ bookId }: { bookId?: string }) {
   }
 
   const status = getDisplayStatus(book, bookings)
+  const queued = book.status === 'onhands' && isInQueue(book.id, bookings)
   const similar = bookService.getSimilar(book)
   // Характеристики книги выводим списком из пар «название — значение»
   const specs: [string, string][] = [
@@ -60,10 +61,13 @@ export function BookPage({ bookId }: { bookId?: string }) {
       }
     >
       <Main>
+        <p>
+          <Link href="#/catalog" variant="text">← Каталог</Link>
+        </p>
         <Card as="article" accent={status} className="grid gap-6 sm:grid-cols-[220px_1fr] sm:p-8 md:grid-cols-[280px_1fr]">
           <Image src={book.cover} alt={`Обложка книги «${book.title}»`} ratio="cover" className="rounded-xl shadow-md" loading="eager" />
           <div className="flex flex-col items-start gap-3">
-            <Badge status={status} />
+            <Badge status={status} note={queued ? 'вы в очереди' : undefined} />
             <Title level={1}>{book.title}</Title>
             <Text variant="lead">{book.author}</Text>
             <dl className="grid w-full grid-cols-2 gap-3">
@@ -75,7 +79,10 @@ export function BookPage({ bookId }: { bookId?: string }) {
               ))}
             </dl>
             <Text>{book.summary}</Text>
-            <BookActionButton book={book} status={status} size="md" />
+            <div className="mt-2 flex flex-wrap gap-3">
+              <BookActionButton book={book} status={status} size="md" />
+              <Link href="#/catalog" variant="button-outline">Весь каталог</Link>
+            </div>
           </div>
         </Card>
 
@@ -92,7 +99,7 @@ export function BookPage({ bookId }: { bookId?: string }) {
         </Section>
 
         <Section title="Интересные факты">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {book.facts.map((fact) => (
               <li key={fact}>
                 <Card className="h-full">{fact}</Card>

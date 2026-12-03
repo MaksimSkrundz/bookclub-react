@@ -7,7 +7,7 @@ import { PageLayout } from '../components/PageLayout'
 import { Section } from '../components/Section'
 import { Text } from '../components/Text'
 import { Title } from '../components/Title'
-import { FAQ, RULES, TIMELINE, VALUES } from '../data/clubInfo'
+import { FAQ, MEETING, RULES, TIMELINE, VALUES } from '../data/clubInfo'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 // Страница «О клубе»: история, ценности, правила, частые вопросы
@@ -42,7 +42,10 @@ export function AboutPage() {
 
         <Section title="Наша история">
           <Card as="article" className="sm:p-8">
-            <Text>Клуб появился в 2024 году, когда несколько друзей решили обменяться книгами.</Text>
+            <Text>
+              Клуб появился в 2024 году, когда несколько друзей решили обменяться книгами. Сейчас у «Закладки» есть
+              читальный зал и постоянная компания читателей.
+            </Text>
             {/* Нумерованный список: вертикальная линия слева и точка у каждого пункта */}
             <ol className="ml-3 mt-6 space-y-5 border-l-2 border-brand/30 pl-8">
               {TIMELINE.map((item) => (
@@ -60,14 +63,29 @@ export function AboutPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {VALUES.map((value) => (
               <Card as="article" key={value.title}>
-                <div className="mb-3 grid size-12 place-items-center rounded-xl bg-teal-50 text-brand dark:bg-night-soft dark:text-teal-300">
-                  <Icon name="book" />
+                <div className="mb-3 grid size-12 place-items-center rounded-xl bg-teal-50 text-2xl dark:bg-night-soft" aria-hidden="true">
+                  {value.emoji}
                 </div>
                 <Title level={3}>{value.title}</Title>
                 <Text>{value.text}</Text>
               </Card>
             ))}
           </div>
+        </Section>
+
+        <Section title="Как проходит встреча">
+          <Card as="article">
+            <ol className="space-y-4">
+              {MEETING.map((step) => (
+                <li key={step.time} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <time className="w-14 shrink-0 font-serif text-lg font-bold text-brand dark:text-teal-300">{step.time}</time>
+                  <div>
+                    <strong>{step.title}</strong> {step.text}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Card>
         </Section>
 
         <Section title="Правила клуба">

@@ -11,6 +11,10 @@ function parseHash(hash: string): Route {
       return { name: 'about' }
     case 'join':
       return { name: 'join' }
+    case 'schedule':
+      return { name: 'schedule' }
+    case 'login':
+      return { name: 'login' }
     case 'book':
       return { name: 'book', param: second ? decodeURIComponent(second) : undefined }
     default:

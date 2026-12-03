@@ -19,3 +19,21 @@ export function saveJSON(key: string, value: unknown): void {
     // Хранилище недоступно: приложение продолжает работать без сохранения
   }
 }
+
+// Читает обычную строку (например, сохранённое имя посетителя)
+export function loadString(key: string, fallback = ''): string {
+  try {
+    return localStorage.getItem(key) ?? fallback
+  } catch {
+    return fallback
+  }
+}
+
+// Записывает обычную строку
+export function saveString(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // Хранилище недоступно: приложение продолжает работать без сохранения
+  }
+}
