@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #0f766e;
+  --color-brand-dark: #0b5a54;
+  --color-paper: #f6f2ea;
+  --color-paper-soft: #edf3f0;
+  --color-night: #0d1413;
+  --color-night-card: #152120;
+  --color-night-soft: #1b2d2b;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
